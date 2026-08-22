@@ -1,0 +1,251 @@
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Welcome To Our Vendor Website......</title>
+    <meta property="og:image" content="im.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+    <h1>Please select your product type :</h1>
+    <select id="productType">
+        <option value="food">Food</option>
+        <option value="beverages">Beverages</option>
+        <option value="clothing">Clothing</option>
+        <option value="electronics">Electronics</option>
+        <option value="home_appliances">Home Appliances</option>
+        <option value="books">Books</option>
+        <option value="toys">Toys</option>
+        <option value="sports">Sports</option>
+        <option value="beauty">Beauty</option>
+        <option value="automotive">Automotive</option>
+        <option value="jewelry">Jewelry</option>
+        <option value="electronics">Electronics</option>
+        <option value="clothing">Clothing</option>
+        <option value="home_appliances">Home Appliances</option>
+        <option value="books">Books</option>
+        <option value="toys">Toys</option>
+        <option value="sports">Sports</option>
+        <option value="beauty">Beauty</option>
+        <option value="automotive">Automotive</option>
+        <option value="jewelry">Jewelry</option>
+        <option value="others">Others</option>
+        <br>
+    </select>
+    <br>
+    <br>
+    <button id="submitButton" onclick="submitProductType()">Submit</button><br><br><br>
+    <sec id="sec"></sec>
+    <div id="pro"></div>
+
+    <script>
+        function submitProductType() {
+            const productType = document.getElementById('productType').value;
+            const sec = document.getElementById('sec');
+
+            sec.innerHTML += `<section>
+                <input type="text" placeholder="Enter your product name" id="productName"><br><br>
+                <input type="file" accept="image/*" placeholder="Product picture"><br><br>
+                <div class="pd">
+                <textarea type="text" placeholder="Product description" id="pd"></textarea><br><br>
+                </div>
+                <input type="number" placeholder="Product price" id="productPrice"><br><br>
+                
+                <button id="submitButton" onclick="submitp()">Submit</button>
+                </section>`;
+        }
+
+        function submitp() {
+            const type = document.getElementById('productType').value;
+            const name = document.getElementById('productName').value;
+            const price = document.getElementById('productPrice').value;
+            const description = document.getElementById('pd').value;
+            const owner = localStorage.getItem("userid");
+
+            console.log("Vendor id:", owner);
+
+            fetch("http://localhost:5000/product/add", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    type: type,
+                    name: name,
+                    price: price,
+                    description: description,
+                    owner: owner
+                })
+            })
+                .then(response => response.json())
+                .then(data => {
+                    alert(data.message);
+                })
+                .catch(error => {
+                    console.error(error);
+                    alert("Unable to connect to the server.");
+                });
+        }
+        function plist() {
+            //const proRef = document.getElementById("pro");
+            fetch("http://localhost:5000/product/list")
+                .then(response => response.json())
+                .then(data => {
+                    console.log(data);
+                    // console.log("is array:", Array.isArray(data));
+                    renderp(data.data);
+                })
+                .catch(error => {
+                    console.log("error:", error);
+                });
+            //renderp(data);
+        }
+        function renderp(products) {
+            const proRef = document.getElementById("pro");
+            let html = ``;
+            products.forEach(product => {
+                html += `<div class="product">
+                    <div class="name">${product.name}</div>
+                    <div class="price"> ${product.price}</div>
+                    <div class="description">${product.description}</div>
+                    <div class="action">
+                    <button>Edit</button>
+                    <button>Delete</button>
+                    </div>
+                </div>`;
+            });
+
+            console.log(html);
+            proRef.innerHTML = html;
+        }
+        plist();
+
+    </script>
+    <footer class="footer">
+
+        <div class="footer-section">
+            <h3>Vendor Portal</h3>
+            <p1>Connecting trusted vendors with quality opportunities.</p1>
+        </div>
+
+        <div class="footer-section">
+            <h3>Quick Links</h3>
+            <a href="index.html">Home</a><br>
+            <a href="about.html">About</a><br>
+            <a href="vendorform.html">Register</a><br>
+            <a href="contact.html">Contact</a>
+        </div>
+
+        <div class="footer-section">
+            <h3>Contact</h3>
+            <p>Email: support@example.com</p>
+            <p>Phone: +91 98765 43210</p>
+        </div>
+
+        <hr>
+
+        <p1 class="copyright">
+            © 2026 Vendor Portal. All Rights Reserved.
+        </p1>
+    </footer>
+</body>
+
+<style>
+    body {
+        background-color: #efcccc;
+        font-family: Arial, sans-serif;
+        text-align: center;
+        padding: 20px;
+    }
+
+    h1 {
+
+        color: #4a0b0b;
+    }
+
+    #pd {
+        width: 400px;
+        height: 300px;
+        border: 1px solid #5c4c4c;
+        border-radius: 10px;
+    }
+
+    .pd {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: #986c6c;
+        margin-top: 50px;
+        margin-left: 300px;
+        width: 800px;
+    }
+
+    select {
+        width: 200px;
+        height: 30px;
+        border-radius: 5px;
+        border: 1px solid #5c4c4c;
+        cursor: pointer;
+    }
+
+    button {
+        height: 1cm;
+        width: 2cm;
+        box-sizing: border-box;
+        border-radius: 10px;
+        cursor: pointer;
+    }
+
+    footer {
+        margin-top: 400px;
+        width: 100%;
+        color: #fff;
+        text-align: center;
+        background-color: rgb(39, 45, 61);
+    }
+
+    .copyright {
+        margin-top: 10px;
+        font-size: 14px;
+        color: aqua;
+    }
+
+    #parent {
+        background-color: #4a0b0b;
+        box-sizing: border-box;
+        border-radius: 10px;
+    }
+
+    #parent h1 {
+        color: #fff;
+    }
+
+    .price {
+        color: gold;
+        font-size: large;
+    }
+
+    .product {
+        display: inline-block;
+        box-sizing: border-box;
+        height: 100px;
+        border-width: 2px;
+        border-style: solid;
+        border-color: rgb;
+        border-radius: 10px;
+        background-color: bisque;
+        margin: 20px;
+        padding: 10px;
+        flex-direction: column;
+    }
+
+    .product button {
+        background-color: rgb(245, 122, 143);
+        border-radius: 5px;
+        color: azure;
+    }
+
+    .product button:hover {
+        cursor: pointer;
+        background-color: rgb(228, 158, 246);
+    }
+</style>

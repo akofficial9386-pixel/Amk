@@ -1,0 +1,103 @@
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Welcome To Our Vendor Website......</title>
+    <meta property="og:image" content="im.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+
+    <h1> Welcome to the Vendor Page </h1>
+    <p>**Vendor Terms & Conditions**</p><br>
+
+    <p>By registering as a vendor on our platform, you agree to provide accurate and up-to-date information and to
+        conduct business in a professional, ethical, and lawful manner. You are responsible for ensuring that all
+        products or services offered meet the required quality standards and comply with applicable laws and
+        regulations. Prices, product descriptions, and availability must be accurate at all times. Any fraudulent
+        activity, misleading information, or violation of these terms may result in the suspension or termination of
+        your vendor account. You agree to maintain the confidentiality of customer information and use it only for order
+        fulfillment and customer support. We reserve the right to review, approve, reject, or remove vendor listings
+        that do not comply with our policies. By clicking **"I Agree"** or submitting your registration, you acknowledge
+        that you have read, understood, and accepted these Terms & Conditions.
+    </p>
+    <input type="checkbox" id="agreeCheckbox" required> I Agree
+    <br>
+    <br>
+    <button id="proceedButton" disabled onclick="proceed()">Proceed</button>
+
+    <script>
+        const agreeCheckbox = document.getElementById('agreeCheckbox');
+        const proceedButton = document.getElementById('proceedButton');
+
+        agreeCheckbox.addEventListener('change', function () {
+            proceedButton.disabled = !this.checked;
+        });
+
+        proceedButton.addEventListener('click', function () {
+            window.location.href = "vendorform.html";
+        });
+    </script>
+    <footer class="footer">
+
+        <div class="footer-section">
+            <h3>Vendor Portal</h3>
+            <p1>Connecting trusted vendors with quality opportunities.</p1>
+        </div>
+
+        <div class="footer-section">
+            <h3>Quick Links</h3>
+            <a href="index.html">Home</a><br>
+            <a href="about.html">About</a><br>
+            <a href="vendorform.html">Register</a><br>
+            <a href="contact.html">Contact</a>
+        </div>
+
+        <div class="footer-section">
+            <h3>Contact</h3>
+            <p>Email: support@example.com</p>
+            <p>Phone: +91 98765 43210</p>
+        </div>
+
+        <hr>
+
+        <p1 class="copyright">
+            © 2026 Vendor Portal. All Rights Reserved.
+        </p1>
+    </footer>
+</body>
+
+<style>
+    body {
+        background-color: #efcccc;
+        font-family: Arial, sans-serif;
+        text-align: center;
+        padding: 20px;
+    }
+
+    h1 {
+
+        color: #8d1c1c;
+    }
+
+    p {
+        margin-left: 20%;
+        margin-right: 20%;
+        padding: 10px;
+    }
+
+    footer {
+        margin-top: 0px;
+        width: 100%;
+        color: #fff;
+        text-align: center;
+        background-color: rgb(39, 45, 61);
+    }
+
+    .copyright {
+        margin-top: 10px;
+        font-size: 14px;
+        color: aqua;
+    }
+</style>

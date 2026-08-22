@@ -1,0 +1,258 @@
+<html>
+
+<head>
+
+    <meta charset="UTF-8">
+    <title>Welcome To Our Website......</title>
+    <meta property="og:image" content="im.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        .search {
+            display: flex;
+            justify-content: center;
+            margin-top: 50px;
+        }
+
+        .search input {
+            width: 300px;
+            padding: 10px;
+            border: 2px solid #bc415a;
+            border-radius: 20px 0 0 20px;
+            outline: none;
+            font-size: 16px;
+            width: 800px;
+        }
+
+        .search button {
+            padding: 10px 20px;
+            border: none;
+            background: #7e0f3f;
+            color: rgb(239, 167, 167);
+            border-radius: 0 20px 20px 0;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .search button:hover {
+            background: #e88fa2;
+        }
+
+        body {
+            background-color: rgba(249, 124, 145, 0.532);
+        }
+
+        .nav {
+            display: inline-block;
+            margin-top: 20px;
+            margin-right: 250px;
+            padding: 10px 20px;
+            background-color: rgb(56, 5, 104);
+            color: rgb(255, 255, 255);
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        div.search {
+            height: 50px;
+            padding: 10px;
+            background-color: rgb(181, 144, 226);
+        }
+
+        footer {
+            margin-top: 0px;
+            width: 100%;
+            color: #fff;
+            text-align: center;
+            background-color: rgb(39, 45, 61);
+        }
+
+        .copyright {
+            margin-top: 10px;
+            font-size: 14px;
+            color: aqua;
+        }
+
+        .product {
+            display: inline-block;
+            box-sizing: border-box;
+            height: 200px;
+            border-width: 2px;
+            border-style: solid;
+            border-color: rgb;
+            border-radius: 10px;
+            background-color: bisque;
+            margin: 20px;
+            padding: 10px;
+            flex-direction: column;
+        }
+
+        .product button {
+            background-color: rgb(245, 122, 143);
+            border-radius: 5px;
+            color: azure;
+        }
+
+        .price {
+            color: rgb(167, 142, 6);
+            font-size: large;
+        }
+
+        .name {
+            color: #7e0f3f;
+            font-size: larger;
+        }
+
+        .description {
+            font-size: small;
+        }
+
+        .product button:hover {
+            cursor: pointer;
+            background-color: rgb(228, 158, 246);
+        }
+
+        #quan {
+            background-color: rgb(245, 122, 143);
+            border-radius: 5px;
+            color: azure;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="search">
+        <form action="/search" method="GET">
+            <input type="search" name="q" placeholder="Search">
+            <button type="submit">🔍</button>
+        </form>
+    </div>
+
+    <header>
+        <div class="nav">Home</div>
+        <div class="nav">About</div>
+        <div class="nav">Contact</div>
+        <div class="nav">Services</div>
+        <h1>Feel free to pick your things.......</h1>
+    </header>
+
+    <div id="pro"></div>
+
+    <script>
+        function list() {
+            //const proRef = document.getElementById("pro");
+            fetch("http://localhost:5000/product/list")
+                .then(response => response.json())
+                .then(data => {
+                    console.log(data);
+                    // console.log("is array:", Array.isArray(data));
+                    renderp(data.data);
+                })
+                .catch(error => {
+                    console.log("error:", error);
+                });
+            //renderp(data);
+        }
+        function renderp(products) {
+            const pro = document.getElementById("pro");
+            let html = ``;
+            products.forEach(product => {
+                html += `<div class="product">
+                    <div class="name">${product.name}</div>
+                    <div class="price"> ${product.price}</div>
+                    <div class="description">${product.description}</div>
+                    <div class="action">
+                    <button id="button" onclick="order('${product.name}')">place order</button><br><br>
+                    <div id="orderform-${product.name}"></div>
+                    </div>
+                </div>`;
+            });
+
+            console.log(html);
+            pro.innerHTML = html;
+        }
+        list();
+
+        function order(productn) {
+
+            document.getElementById(`orderform-${productn}`).innerHTML = `
+            <input type="number" placeholder="quantity" min="1" id="quantity-${productn}">
+            <br>
+            <input placeholder="address" type="text" id="address-${productn}">
+            <br>
+            <button onclick="placeo('${productn}')" id="quan">submit</button>`;
+        }
+
+        function placeo(productn) {
+
+            const customer_id = localStorage.getItem("userid");
+            const customer_name = localStorage.getItem("username")
+            const quantity = document.getElementById(`quantity-${productn}`).value;
+            const address = document.getElementById(`address-${productn}`).value;
+
+            console.log({
+                customer_id,
+                customer_name,
+                product_name: productn,
+                quantity,
+                address
+            });
+
+            fetch("http://localhost:5000/order", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    customer_id: customer_id,
+                    customer_name: customer_name,
+                    product_name: productn,
+                    quantity: quantity,
+                    address: address
+                })
+            })
+                .then(response => response.json())
+                .then(data => {
+                    console.log("order placed", data);
+                    alert("Thank you for your order !")
+                })
+                .catch(error => {
+                    console.log("error:", error);
+                });
+
+        }
+
+    </script>
+
+    <footer class="footer">
+
+        <div class="footer-section">
+            <h3>Vendor Portal</h3>
+            <p1>Connecting trusted vendors with quality opportunities.</p1>
+        </div>
+
+        <div class="footer-section">
+            <h3>Quick Links</h3>
+            <a href="index.html">Home</a><br>
+            <a href="about.html">About</a><br>
+            <a href="vendorform.html">Register</a><br>
+            <a href="contact.html">Contact</a>
+        </div>
+
+        <div class="footer-section">
+            <h3>Contact</h3>
+            <p>Email: support@example.com</p>
+            <p>Phone: +91 9279769415</p>
+        </div>
+
+        <hr>
+
+        <p1 class="copyright">
+            © 2026 Vendor Portal. All Rights Reserved.
+        </p1>
+    </footer>
+
+</body>
+
+</html>

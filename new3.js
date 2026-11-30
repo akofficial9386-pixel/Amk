@@ -182,6 +182,12 @@ web.post("/order", (req, res) => {
     );
 });
 
+const PORT = process.env.PORT || 5000;
+
+web.listen(PORT, () => {
+    console.log("App is running on port " + PORT);
+});
+
 web.listen(5000, () => {
     console.log("App is running on port 5000")
 })

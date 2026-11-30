@@ -1,0 +1,248 @@
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Welcome To Our Website......</title>
+    <meta property="og:image" content="im.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+</head>
+
+<body>
+    <div class="image">
+        <div class="box">
+
+            <h1>Welcome !</h1>
+            <p>Please proceed to SignUp</p>
+            <br>
+            <br>
+            <div class="fill">
+                <label>Username </label>
+                <input placeholder="Enter your username" type="text" id="name">
+            </div>
+            <br>
+            <br>
+            <div class="fill">
+                <label>Email </label>
+                <input placeholder="Enter your email" type="email" id="email" required>
+            </div>
+            <br>
+            <br>
+            <div class="fill">
+
+                <label>Password </label>
+                <input placeholder="Password" type="password" id="pass">
+            </div>
+            <br>
+            <br>
+            <div class="fill">
+                <label>Phone number</label>
+                <input placeholder="Enter your phone no." type="tel" id="phone" required>
+            </div>
+            <br>
+            <br>
+            <div class="fill">
+                <select id="role">
+                    <option>vendor</option>
+                    <option>admin</option>
+                    <option>customer</option>
+                </select>
+            </div>
+            <br>
+            <br>
+            <br>
+            <div class="btn">
+                <button onclick="validate()" class="btn">LogIn</button>
+            </div>
+            <br>
+            <br>
+            <br>
+        </div>
+    </div>
+
+    <script>
+        nameRef = document.getElementById("name");
+        passRef = document.getElementById("pass");
+        emailRef = document.getElementById("email");
+        roleRef = document.getElementById("role");
+        phoneRef = document.getElementById("phone");
+
+        function validate() {
+
+
+            if (nameRef.value.trim().length == 0 || passRef.value.trim().length == 0 || emailRef.value.trim().length == 0 || phoneRef.value.trim().length != 10) {
+                alert('Please fill all the datas');
+            }
+            else if (passRef.value.length < 6) {
+                alert('Password should be more than six characters');
+            }
+            else if (!emailRef.value.endsWith("@gmail.com")) {
+                alert('Invalid email address');
+            }
+            else {
+
+                fetch("http://localhost:5000/add", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        username: nameRef.value,
+                        password: passRef.value,
+                        email: emailRef.value,
+                        role: roleRef.value,
+                        phone: phoneRef.value
+                    })
+                })
+                    .then(response => response.json())
+                    .then(data => {
+
+                        console.log(data);
+
+                        localStorage.setItem("userid", data.userid);
+                        localStorage.setItem("username", data.username);
+                        localStorage.setItem("phone", data.phone);
+
+                        console.log("userid:", localStorage.getItem("userid"));
+                        console.log("username:", localStorage.getItem("username"));
+                        console.log("phone:", localStorage.getItem("phone"));
+
+                        alert("Signup successful!");
+
+                        if (roleRef.value == "vendor") {
+                            window.location.href = "vendor.html";
+                        }
+                        else {
+                            window.location.href = "customer.html";
+                        }
+
+                    })
+                    .catch(error => {
+
+                        console.error(error);
+                        alert("Unable to connect to the server.");
+
+                    });
+            }
+        }
+    </script>
+    <footer class="footer">
+
+        <div class="footer-section">
+            <h3>Vendor Portal</h3>
+            <p1>Connecting trusted vendors with quality opportunities.</p1>
+        </div>
+
+        <div class="footer-section">
+            <h3>Quick Links</h3>
+            <a href="index.html">Home</a><br>
+            <a href="about.html">About</a><br>
+            <a href="vendorform.html">Register</a><br>
+            <a href="contact.html">Contact</a>
+        </div>
+
+        <div class="footer-section">
+            <h3>Contact</h3>
+            <p>Email: support@example.com</p>
+            <p>Phone: +91 9279769415</p>
+        </div>
+
+        <hr>
+
+        <p1 class="copyright">
+            © 2026 Vendor Portal. All Rights Reserved.
+        </p1>
+    </footer>
+
+</body>
+
+<style>
+    .box {
+        width: 500px;
+        height: 400px;
+        background-color: rgba(249, 124, 145, 0.532);
+        margin: 40px auto 0;
+        padding-top: 40px;
+        border: 10px;
+        border-radius: 50px;
+        box-sizing: border-box;
+        box-shadow: 10px 10px 10px rgba(52, 2, 143, 0.15);
+        /*horizontal,vertical,blur region. And make the blur region 0 to give 3D vibes plus do the border radius 0 too. */
+
+    }
+
+    .image {
+        margin: 0px;
+        padding: 0px;
+        background-image: url("Designer.png");
+        background-size: cover;
+        background-position: center;
+        min-height: 100vh;
+        width: 100%;
+        padding-top: 60px;
+    }
+
+    body {
+        margin: 0px;
+        padding: 0px;
+    }
+
+    h1 {
+        margin: 0px;
+        display: flex;
+        justify-content: center;
+        color: rgb(56, 5, 104);
+    }
+
+    p {
+        margin: 0px;
+        display: flex;
+        justify-content: center;
+        color: rgb(35, 1, 67);
+    }
+
+    label {
+        display: flex;
+        justify-content: center;
+    }
+
+    .fill {
+        display: flex;
+        justify-content: center;
+    }
+
+    .btn {
+        margin-top: 50px;
+        margin-left: 50%;
+        color: rgb(98, 20, 194);
+        cursor: pointer;
+    }
+
+    button:hover {
+        background-color: rgb(120, 218, 218);
+    }
+
+    button {
+        height: 1cm;
+        width: 2cm;
+        box-sizing: border-box;
+        border-radius: 10px;
+    }
+
+    footer {
+        margin-top: 0px;
+        width: 100%;
+        color: #fff;
+        text-align: center;
+        background-color: rgb(39, 45, 61);
+    }
+
+    .copyright {
+        margin-top: 10px;
+        font-size: 14px;
+        color: aqua;
+    }
+</style>
+
+</html>
+</html>
